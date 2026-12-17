@@ -2,7 +2,6 @@ package app.todo.notepad.Services;
 
 import app.todo.notepad.Entity.Human;
 import app.todo.notepad.Repository.HumanRepository;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
@@ -14,7 +13,12 @@ import java.util.List;
 @Transactional
 public class HumanServiceImpl implements HumanService {
 
-    @Autowired private HumanRepository  humanRepository;
+    private  final HumanRepository  humanRepository;
+
+
+    HumanServiceImpl(HumanRepository humanRepository) {
+        this.humanRepository = humanRepository;
+    }
 
 
 

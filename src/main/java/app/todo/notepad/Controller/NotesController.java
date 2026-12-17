@@ -2,7 +2,6 @@ package app.todo.notepad.Controller;
 
 import app.todo.notepad.Entity.Notes;
 import app.todo.notepad.Services.NoteService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -10,7 +9,11 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/note")
 public class NotesController {
 
-    @Autowired private NoteService noteService;
+    private final NoteService noteService;
+
+    public NotesController(NoteService noteService) {
+        this.noteService = noteService;
+    }
 
     @PostMapping("/save-note/{email}")
     public ResponseEntity<?> saveNote(

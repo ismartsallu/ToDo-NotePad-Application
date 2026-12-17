@@ -2,7 +2,6 @@ package app.todo.notepad.Controller;
 
 import app.todo.notepad.Entity.Human;
 import app.todo.notepad.Services.HumanService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -12,7 +11,11 @@ import java.util.List;
 @RequestMapping("/human")
 public class HumanController {
 
-    @Autowired private HumanService humanService;
+    private final HumanService humanService;
+
+    public HumanController(HumanService humanService) {
+        this.humanService = humanService;
+    }
 
     @PostMapping("/save-human")
     public ResponseEntity<?> saveNewHuman(@RequestBody Human human){
